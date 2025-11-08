@@ -1,0 +1,37 @@
+╔══════════════════════════════════════════════════════════════╗
+║            🔊 INSTALL ESPEAK FOR SOUND EFFECTS 🔊            ║
+╚══════════════════════════════════════════════════════════════╝
+
+The game works WITHOUT espeak, but it's WAY more fun with sound!
+
+📦 INSTALL ON DEBIAN/UBUNTU:
+    sudo apt install espeak
+
+📦 INSTALL ON ARCH/MANJARO:
+    sudo pacman -S espeak
+
+📦 INSTALL ON FEDORA:
+    sudo dnf install espeak
+
+📦 INSTALL ON MACOS:
+    brew install espeak
+
+🎮 AFTER INSTALLING:
+    Just run the game! It will auto-detect espeak.
+
+🔇 WITHOUT ESPEAK:
+    The game will print: "espeak not found - no voice effects"
+    Everything still works, just no funny voice!
+
+🔊 WITH ESPEAK:
+    You'll hear random phrases like:
+    - "poop!" when collecting
+    - "yeet!" when throwing
+    - "boom!" when hitting
+    - "yoink!" when stealing
+    - "double!" on double jump
+    - "oh no!" when dying
+
+Each phrase is random from a list, so it's different every time!
+
+═══════════════════════════════════════════════════════════════
