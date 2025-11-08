@@ -1,0 +1,41 @@
+╔══════════════════════════════════════════════════════════════════╗
+║           💩 CRAZYSHIETGAMEUNICODE42 QUICK START 💩              ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🚀 TO PLAY:
+    ./play.sh
+
+📋 WHAT YOU NEED TO KNOW:
+
+✓ ENDLESS LIVES - You NEVER die permanently! Respawn instantly!
+✓ AUTO-SCROLLS RIGHT - Keep moving or get pushed off screen!
+✓ BATTLE YOUR FRIENDS - Shoot lasers and throw shit at each other!
+
+🎮 QUICK CONTROLS (CONTROLLER):
+   Left Stick/D-Pad  = Move
+   A or B           = Jump
+   X or Triggers    = Shoot Laser ⚡
+   Y                = Throw Shit 💩
+
+⌨️  QUICK CONTROLS (KEYBOARD P1):
+   WASD    = Move
+   W       = Jump
+   SPACE   = Shoot Laser ⚡
+   E       = Throw Shit 💩
+
+💡 PRO TIPS:
+   • Pick up 💩 emojis on platforms to get ammo!
+   • You start with 3 throwable shits
+   • Lasers = 50 points, Shit throws = 75 points!
+   • Jump twice for double jump!
+   • Collect power-ups for bonus points!
+   • Stay near the center of screen to avoid getting pushed!
+
+🎯 GOAL:
+   Score the most points by hitting your friends!
+   Survive the endless scrolling chaos!
+   HAVE FUN AND POOP ON EVERYONE!
+
+═══════════════════════════════════════════════════════════════════
+                    READY? LET'S GOOOO! 🔥
+═══════════════════════════════════════════════════════════════════
