@@ -92,13 +92,23 @@ class Player:
             controller_id = self.controls['controller_id']
             if controller_id < len(joysticks):
                 joy = joysticks[controller_id]
-                # Left stick or D-pad
+                # Left stick
                 axis_x = joy.get_axis(0)
                 if abs(axis_x) > 0.3:
                     move_x = 1 if axis_x > 0 else -1
-                # A button (button 0) for jump
-                if joy.get_button(0):
-                    jump_pressed = True
+
+                # D-pad (hat)
+                if joy.get_numhats() > 0:
+                    hat = joy.get_hat(0)
+                    if hat[0] != 0:
+                        move_x = hat[0]
+
+                # Multiple jump buttons (A, B, X, Y - buttons 0,1,2,3)
+                num_buttons = joy.get_numbuttons()
+                for button_id in range(min(4, num_buttons)):
+                    if joy.get_button(button_id):
+                        jump_pressed = True
+                        break
 
         # Apply movement
         self.vx = move_x * MOVE_SPEED
@@ -239,7 +249,7 @@ class CrazyGame:
 
     def __init__(self):
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-        pygame.display.set_caption("🤮💀🔥 CRAZYSHIETGAMEUNICODE42 🔥💀🤮")
+        pygame.display.set_caption("💩💩💩 CRAZYSHIETGAMEUNICODE42 💩💩💩")
         self.clock = pygame.time.Clock()
 
         # Load emoji font
@@ -257,23 +267,23 @@ class CrazyGame:
             self.joysticks.append(joy)
             print(f"🎮 Controller {i} connected: {joy.get_name()}")
 
-        # Create players
+        # Create players - EVERYBODY GETS POOP EMOJI!
         self.players = [
-            Player(200, 500, "💩", (139, 69, 19), {
+            Player(200, 500, "💩", (255, 100, 0), {  # ORANGE POOP
                 'type': 'controller' if len(self.joysticks) > 0 else 'keyboard',
                 'controller_id': 0,
                 'left': pygame.K_a,
                 'right': pygame.K_d,
                 'jump': pygame.K_w
             }),
-            Player(400, 500, "🤮", TOXIC_GREEN, {
+            Player(400, 500, "💩", (0, 255, 100), {  # GREEN POOP
                 'type': 'controller' if len(self.joysticks) > 1 else 'keyboard',
                 'controller_id': 1,
                 'left': pygame.K_LEFT,
                 'right': pygame.K_RIGHT,
                 'jump': pygame.K_UP
             }),
-            Player(600, 500, "💀", (200, 200, 200), {
+            Player(600, 500, "💩", (100, 100, 255), {  # BLUE POOP
                 'type': 'controller' if len(self.joysticks) > 2 else 'keyboard',
                 'controller_id': 2,
                 'left': pygame.K_j,
@@ -474,7 +484,7 @@ class CrazyGame:
             game_surface.blit(score_text, (10, 10 + i * 30))
 
         # Title
-        title_text = self.ui_font.render("🤮💀🔥 CRAZYSHIETGAMEUNICODE42 🔥💀🤮", True, (255, 255, 0))
+        title_text = self.ui_font.render("💩💩💩 CRAZYSHIETGAMEUNICODE42 💩💩💩", True, (255, 255, 0))
         game_surface.blit(title_text, (WINDOW_WIDTH // 2 - 300, 10))
 
         # Blit with shake
@@ -485,9 +495,12 @@ class CrazyGame:
     def run(self):
         """Main game loop"""
         print("🎮 GAME STARTING! PREPARE FOR MADNESS!")
-        print("💩 Player 1: WASD + W to jump (or Controller 1)")
-        print("🤮 Player 2: Arrow Keys + Up to jump (or Controller 2)")
-        print("💀 Player 3: IJKL + I to jump (or Controller 3)")
+        print("💩 Player 1 (ORANGE POOP): WASD + W to jump (or Controller 1)")
+        print("💩 Player 2 (GREEN POOP): Arrow Keys + Up to jump (or Controller 2)")
+        print("💩 Player 3 (BLUE POOP): IJKL + I to jump (or Controller 3)")
+        print("")
+        print(f"🎮 {len(self.joysticks)} controller(s) detected!")
+        print("Use ANALOG STICK or D-PAD to move, any face button to jump!")
 
         while self.running:
             # Event handling

@@ -1,7 +1,7 @@
 #!/bin/bash
 # 🎮 LAUNCHER FOR MAXIMUM CHAOS
 
-echo "🤮💀🔥 CRAZYSHIETGAMEUNICODE42 🔥💀🤮"
+echo "💩💩💩 CRAZYSHIETGAMEUNICODE42 💩💩💩"
 echo "=================================="
 echo ""
 echo "Activating virtual environment..."

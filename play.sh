@@ -24,15 +24,17 @@ cat << "EOF"
 ║                                                                           ║
 ╚═══════════════════════════════════════════════════════════════════════════╝
 
-                    🤮💀🔥 PREPARE FOR MADNESS 🔥💀🤮
+                    💩💩💩 EVERYBODY POOPS! 💩💩💩
 
 EOF
 
 echo ""
-echo "  Choose your fighter:"
-echo "  💩 POOP LORD    - Master of the grotesque"
-echo "  🤮 VOMIT KING   - Spewer of chaos"
-echo "  💀 SKULL DEMON  - Harbinger of doom"
+echo "  The Poop Squad:"
+echo "  💩 ORANGE POOP  - Player 1 / Controller 1"
+echo "  💩 GREEN POOP   - Player 2 / Controller 2"
+echo "  💩 BLUE POOP    - Player 3 / Controller 3"
+echo ""
+echo "  Use ANALOG STICK or D-PAD + any face button!"
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
