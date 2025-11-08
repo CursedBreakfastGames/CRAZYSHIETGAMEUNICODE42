@@ -7,6 +7,7 @@ import random
 import math
 from constants import *
 from entities import Player, Platform, PowerUp, Particle, ThrowableShit
+from sounds import SoundManager
 
 
 class CrazyGame:
@@ -29,6 +30,9 @@ class CrazyGame:
         self.trail_font = pygame.font.SysFont('Noto Color Emoji', 60)
         self.ui_font = pygame.font.SysFont('monospace', 24, bold=True)
         self.shit_font = pygame.font.SysFont('Noto Color Emoji', 50)
+
+        # Initialize sound manager
+        self.sound_manager = SoundManager()
 
         # Initialize controllers
         self.joysticks = []
@@ -152,6 +156,8 @@ class CrazyGame:
         player.vy = 0
         self._spawn_particles(player.x, player.y, 20, ["💀", "☠️", "👻", "🔥"])
         self.camera_shake = 10
+        # Death sound!
+        self.sound_manager.player_died()
 
     def _spawn_particles(self, x, y, count, emoji_list):
         """Spawn particle explosion"""
@@ -179,7 +185,7 @@ class CrazyGame:
         # Update players
         for player in self.players:
             player.on_ground = False
-            player.update(keys, self.joysticks, self.throwables)
+            player.update(keys, self.joysticks, self.throwables, self.sound_manager)
 
             # Platform collision
             player_rect = player.get_rect()
@@ -209,6 +215,31 @@ class CrazyGame:
                     player.held_shit += 1
                     player.score += 20
                     self._spawn_particles(shit.x, shit.y, 10, ["💩", "✨"])
+                    # SOUND EFFECT!
+                    self.sound_manager.poop_collected()
+
+            # PLAYER ON PLAYER COLLISION - STEAL POOP!
+            for other_player in self.players:
+                if other_player.player_id != player.player_id:
+                    other_rect = other_player.get_rect()
+                    if player_rect.colliderect(other_rect):
+                        # Check if player is above other player (jumping on them)
+                        if player.vy > 0 and player.y < other_player.y:
+                            # STEAL POOP!
+                            if other_player.held_shit > 0:
+                                stolen = min(other_player.held_shit, 2)  # Steal up to 2 poops
+                                other_player.held_shit -= stolen
+                                player.held_shit += stolen
+                                player.score += 50
+
+                                # Bounce player up!
+                                player.vy = JUMP_POWER * 0.6
+                                player.double_jump_available = True
+
+                                # Sound and particles!
+                                self.sound_manager.poop_stolen()
+                                self._spawn_particles(other_player.x, other_player.y, 15, ["💩", "✨", "💀", "😱"])
+                                self.camera_shake = 8
 
             # KEEP PLAYERS IN VIEW!
             # If player falls too far behind camera
@@ -253,6 +284,9 @@ class CrazyGame:
                         for p in self.players:
                             if p.player_id == throwable.owner_id:
                                 p.score += 100
+
+                        # HIT SOUND!
+                        self.sound_manager.hit_enemy()
 
                         if throwable in self.throwables:
                             self.throwables.remove(throwable)
@@ -372,10 +406,16 @@ class CrazyGame:
         print("")
         print(f"🎮 {len(self.joysticks)} controller(s) detected!")
         print("")
-        print("✓ NO LASERS - Just throw shit!")
+        print("✓ THROW SHIT at enemies!")
+        print("✓ DOUBLE JUMP (jump in air)")
+        print("✓ JUMP ON PLAYERS to steal their poop!")
+        print("✓ SOUND EFFECTS with espeak!")
         print("✓ SLOW scroll - Stay in view!")
         print("✓ ENDLESS lives!")
         print("")
+
+        # Game start sound
+        self.sound_manager.game_start()
 
         while self.running:
             # Event handling

@@ -62,12 +62,13 @@ class Player:
         self.throw_cooldown = 0
         self.throw_pressed = False
 
-    def update(self, keys, joysticks, throwables):
+    def update(self, keys, joysticks, throwables, sound_manager=None):
         """Update player physics and movement"""
         # Handle input
         move_x = 0
         jump_pressed = False
         throw_pressed_now = False
+        did_double_jump = False
 
         # Keyboard controls
         if self.controls['type'] == 'keyboard':
@@ -124,6 +125,9 @@ class Player:
                 self.vy = JUMP_POWER * 0.8
                 self.double_jump_available = False
                 self.jumping = True
+                did_double_jump = True
+                # Visual feedback for double jump!
+                self.rotation += 360  # Spin!
 
         if not jump_pressed:
             self.jumping = False
@@ -174,7 +178,15 @@ class Player:
             self.throw_cooldown = 30
             self.score += 10
 
+            # Sound effect!
+            if sound_manager:
+                sound_manager.shit_thrown()
+
         self.throw_pressed = throw_pressed_now
+
+        # Double jump sound effect
+        if did_double_jump and sound_manager:
+            sound_manager.double_jump()
 
     def draw(self, screen, font, trail_font, camera_offset):
         """Draw the player with camera offset applied"""

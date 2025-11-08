@@ -13,9 +13,20 @@ An endless auto-scrolling, shit-throwing, 3-player BATTLE ROYALE using ONLY Unic
 
 #### 💩 COMBAT SYSTEM
 - **THROWABLE SHIT!** Pick up 💩 and throw it at other players
+- **STEAL POOP!** Jump on other players to steal their shit (50pts!)
+- **DOUBLE JUMP!** Jump again in mid-air with visual spin
 - **SCORE POINTS** for hits (100pts per shit hit!)
 - Everyone starts with 3 throwable shits!
 - Thrown shit lands on platforms and becomes pickups!
+
+#### 🔊 SOUND EFFECTS
+- **espeak voice effects!** Random phrases for every action
+- Collect poop: "poop!", "shit!", "dookie!", etc
+- Throw shit: "yeet!", "fire!", "incoming!"
+- Hit enemy: "boom!", "gotcha!", "rekt!"
+- Steal poop: "yoink!", "mine now!", "stolen!"
+- Double jump: "double!", "boosted!"
+- Die/respawn: "oh no!", "wasted!", "rip!"
 
 #### 🎮 CONTROLS
 **Player 1 (ORANGE 💩):**
@@ -67,6 +78,7 @@ Works with Xbox, PlayStation, and any generic USB controller!
 - Collect shit pickups: +20 points
 - Throw shit (whether hit or not): +10 points
 - Shit hit enemy: +100 points
+- Steal poop from player: +50 points (and you get their poop!)
 
 ### Code Structure:
 Clean, modular design with proper imports:
@@ -74,6 +86,17 @@ Clean, modular design with proper imports:
 - `game.py` - Main game loop and logic
 - `entities.py` - Player, Platform, PowerUp, Particle classes
 - `constants.py` - All game configuration
+- `sounds.py` - espeak sound effects manager
+
+### Requirements:
+- Python 3.x
+- pygame
+- espeak (optional, for sound effects)
+
+Install espeak on Debian/Ubuntu:
+```bash
+sudo apt install espeak
+```
 
 EVERYBODY PLAYS! EVERYBODY POOPS! EVERYBODY BATTLES!
 
