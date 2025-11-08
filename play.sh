@@ -73,7 +73,7 @@ echo "  💥💥💥 LET'S GOOOOOO! 💥💥💥"
 echo ""
 sleep 0.5
 
-python3 crazy_game.py
+python3 main.py
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

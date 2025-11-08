@@ -2,7 +2,7 @@
 
 ## THE MOST INSANE EMOJI BATTLE ROYALE PLATFORMER EVER CREATED
 
-An endless auto-scrolling, poop-throwing, laser-shooting, 3-player BATTLE ROYALE using ONLY Unicode emojis!
+An endless auto-scrolling, shit-throwing, 3-player BATTLE ROYALE using ONLY Unicode emojis!
 
 ### 🔥 FEATURES:
 
@@ -11,28 +11,27 @@ An endless auto-scrolling, poop-throwing, laser-shooting, 3-player BATTLE ROYALE
 - **AUTO-SCROLLS** to the right at a fixed speed - keep moving or get left behind!
 - **INFINITE LEVELS** - platforms spawn endlessly as you scroll
 
-#### ⚡ COMBAT SYSTEM
-- **SPACE LASERS!** Shoot lightning bolts at your enemies
+#### 💩 COMBAT SYSTEM
 - **THROWABLE SHIT!** Pick up 💩 and throw it at other players
-- **SCORE POINTS** for hits (50pts lasers, 75pts shit throws!)
+- **SCORE POINTS** for hits (100pts per shit hit!)
 - Everyone starts with 3 throwable shits!
+- Thrown shit lands on platforms and becomes pickups!
 
 #### 🎮 CONTROLS
 **Player 1 (ORANGE 💩):**
 - Move: WASD or Analog Stick/D-Pad
 - Jump: W or A/B buttons
-- Shoot Laser: Space or X button or Triggers
-- Throw Shit: E or Y button
+- Throw Shit: Space or X/Y button
 
 **Player 2 (GREEN 💩):**
 - Move: Arrow Keys or Analog Stick/D-Pad
 - Jump: Up Arrow or A/B buttons
-- Shoot/Throw: Same as P1
+- Throw Shit: RShift or X/Y button
 
 **Player 3 (BLUE 💩):**
 - Move: IJKL or Analog Stick/D-Pad
 - Jump: I or A/B buttons
-- Shoot/Throw: Same as P1
+- Throw Shit: U or X/Y button
 
 #### 🎪 CHAOS FEATURES
 - 🌋 Physics-based platforming with double jump
@@ -65,11 +64,16 @@ Works with Xbox, PlayStation, and any generic USB controller!
 - 💩 **BLUE POOP** - Player 3 / Controller 3
 
 ### Scoring:
-- Collect power-ups: +100 points
 - Collect shit pickups: +20 points
-- Laser hit enemy: +50 points
-- Shit hit enemy: +75 points
-- Shooting lasers: +5 points
+- Throw shit (whether hit or not): +10 points
+- Shit hit enemy: +100 points
+
+### Code Structure:
+Clean, modular design with proper imports:
+- `main.py` - Entry point
+- `game.py` - Main game loop and logic
+- `entities.py` - Player, Platform, PowerUp, Particle classes
+- `constants.py` - All game configuration
 
 EVERYBODY PLAYS! EVERYBODY POOPS! EVERYBODY BATTLES!
 

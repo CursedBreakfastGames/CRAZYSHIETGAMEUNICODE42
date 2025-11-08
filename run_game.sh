@@ -15,7 +15,7 @@ echo ""
 echo "🚀 LAUNCHING THE MADNESS..."
 echo ""
 
-python3 crazy_game.py
+python3 main.py
 
 echo ""
 echo "👋 Thanks for playing!"
